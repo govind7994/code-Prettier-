@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeSnap PRO | Premium Code Beautifier</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Fira+Code:wght@400;500&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Roboto+Mono:wght@400;500&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Highlight.js Assets -->
+    <link
+      rel="stylesheet"
+      id="hljs-theme"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <!-- Core Tools -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="toast">Copied to Clipboard!</div>
+
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>CodeSnap PRO</h1>
+        <i data-lucide="zap" size="18" fill="#3b82f6" color="#3b82f6"></i>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="control-group">
+          <div class="label-row">
+            <span>Source Code</span>
+            <button class="btn-action-small" onclick="autoFixCode()">
+              <i data-lucide="wand-2" size="12"></i> Auto-Fix
+            </button>
+          </div>
+          <textarea
+            id="code-input"
+            class="code-entry"
+            spellcheck="false"
+            placeholder="Paste your code here..."
+          >
+// Welcome to CodeSnap PRO
+const greet = () => {
+  console.log("High-fidelity code snippets.");
+};
+
+greet();</textarea
+          >
+        </div>
+
+        <div class="control-group">
+          <div class="label-row"><span>Syntax & Language</span></div>
+          <select id="lang-select" class="select-ui">
+            <option value="auto">Auto Detect</option>
+            <option value="javascript">JavaScript</option>
+            <option value="python">Python</option>
+            <option value="cpp">C++</option>
+            <option value="css">CSS</option>
+            <option value="html">HTML</option>
+            <option value="java">Java</option>
+            <option value="csharp">C#</option>
+            <option value="typescript">TypeScript</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row"><span>Code Font</span></div>
+          <select id="font-select" class="select-ui">
+            <option value="'JetBrains Mono', monospace">JetBrains Mono</option>
+            <option value="'Fira Code', monospace">Fira Code</option>
+            <option value="'Roboto Mono', monospace">Roboto Mono</option>
+            <option value="'Space Mono', monospace">Space Mono</option>
+            <option value="'Anonymous Pro', monospace">Anonymous Pro</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row"><span>Design Presets</span></div>
+          <div class="grid-options-3">
+            <button
+              class="btn-toggle btn-preset"
+              onclick="applyPreset('cyberpunk', this)"
+            >
+              Cyber
+            </button>
+            <button
+              class="btn-toggle btn-preset"
+              onclick="applyPreset('minimalist', this)"
+            >
+              Minimal
+            </button>
+            <button
+              class="btn-toggle btn-preset"
+              onclick="applyPreset('midnight', this)"
+            >
+              Night
+            </button>
+            <button
+              class="btn-toggle btn-preset"
+              onclick="applyPreset('crimson', this)"
+            >
+              Crimson
+            </button>
+            <button
+              class="btn-toggle btn-preset"
+              onclick="applyPreset('lush', this)"
+            >
+              Lush
+            </button>
+            <button
+              class="btn-toggle btn-preset active"
+              onclick="applyPreset('pro', this)"
+            >
+              Default
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row"><span>Social Ratio</span></div>
+          <div class="grid-options">
+            <button
+              class="btn-toggle active btn-ratio"
+              data-ratio="auto"
+              onclick="setRatio('auto', this)"
+            >
+              Auto
+            </button>
+            <button
+              class="btn-toggle btn-ratio"
+              data-ratio="1-1"
+              onclick="setRatio('1-1', this)"
+            >
+              1:1 Post
+            </button>
+            <button
+              class="btn-toggle btn-ratio"
+              data-ratio="4-5"
+              onclick="setRatio('4-5', this)"
+            >
+              4:5 Feed
+            </button>
+            <button
+              class="btn-toggle btn-ratio"
+              data-ratio="16-9"
+              onclick="setRatio('16-9', this)"
+            >
+              16:9 Twitter
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row">
+            <span>Canvas Padding</span><span id="pad-val">64px</span>
+          </div>
+          <input
+            type="range"
+            id="pad-range"
+            min="16"
+            max="160"
+            value="64"
+            style="width: 100%; accent-color: var(--accent)"
+          />
+        </div>
+
+        <div class="control-group">
+          <div class="label-row"><span>Display Options</span></div>
+          <div class="grid-options">
+            <button
+              id="toggle-lines"
+              class="btn-toggle active"
+              onclick="toggleOption('lines')"
+            >
+              Line Numbers
+            </button>
+            <button
+              id="toggle-theme"
+              class="btn-toggle active"
+              onclick="toggleOption('theme')"
+            >
+              Dark Mode
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="label-row"><span>Background Style</span></div>
+          <div class="bg-swatch-container" id="bg-list">
+            <!-- Dynamic swatches -->
+          </div>
+        </div>
+      </div>
+
+      <div style="padding: 1.25rem; border-top: 1px solid var(--border)">
+        <div class="label-row"><span>Export Format</span></div>
+        <div class="grid-options" style="margin-bottom: 1rem">
+          <button
+            class="btn-toggle active fmt-btn"
+            data-fmt="png"
+            onclick="setFormat('png', this)"
+          >
+            PNG
+          </button>
+          <button
+            class="btn-toggle fmt-btn"
+            data-fmt="jpg"
+            onclick="setFormat('jpg', this)"
+          >
+            JPG
+          </button>
+        </div>
+        <button
+          id="main-export-btn"
+          class="btn-main"
+          style="width: 100%; justify-content: center; padding: 12px"
+          onclick="exportImage(event)"
+        >
+          <i data-lucide="download"></i> Download Image
+        </button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <div id="viewport">
+        <div id="capture-zone" class="canvas-container r-auto">
+          <div id="mockup" class="window-mockup">
+            <div class="window-header">
+              <div class="window-controls">
+                <div class="win-dot win-red"></div>
+                <div class="win-dot win-yellow"></div>
+                <div class="win-dot win-green"></div>
+              </div>
+              <input
+                type="text"
+                id="win-title"
+                class="window-title"
+                value="snippet.js"
+              />
+            </div>
+            <div class="code-pre">
+              <div id="line-gutter" class="line-numbers"></div>
+              <code id="code-output" class="hljs"></code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <div class="zoom-controls">
+          <button class="zoom-btn" onclick="adjustZoom(-0.1)">
+            <i data-lucide="minus-circle" size="16"></i>
+          </button>
+          <span id="zoom-label">100%</span>
+          <button class="zoom-btn" onclick="adjustZoom(0.1)">
+            <i data-lucide="plus-circle" size="16"></i>
+          </button>
+        </div>
+        <div style="width: 1px; height: 20px; background: var(--border)"></div>
+        <button class="btn-outline" onclick="copyToClipboard()">
+          <i data-lucide="copy" size="14"></i> Copy
+        </button>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
